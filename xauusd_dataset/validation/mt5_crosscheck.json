@@ -1,0 +1,38 @@
+{
+  "mt5_source": "WinProfx-Live / MetaTrader 5",
+  "dukascopy_source": "Dukascopy Bank freeserv (BID)",
+  "server_time_offset_hours_mode": 3,
+  "offset_schedule": [
+    {
+      "from": "2025-07-09",
+      "to": "2026-10-30",
+      "offset_hours": 3,
+      "days": 340
+    },
+    {
+      "from": "2026-11-02",
+      "to": "2026-12-03",
+      "offset_hours": 2,
+      "days": 24
+    }
+  ],
+  "mt5_bars_total": 100000,
+  "overlapping_bars": 98898,
+  "overlap_first": "2025-07-09T08:50:00+00:00",
+  "overlap_last": "2026-12-03T20:25:00+00:00",
+  "price_diff_usd": {
+    "mean": 0.26659811118526433,
+    "median": 0.2450000000003456,
+    "std": 0.47198858759197143,
+    "p95_abs": 0.5020000000004075,
+    "max_abs": 43.60500000000047
+  },
+  "price_diff_bps": {
+    "mean": 0.630765885529145,
+    "median": 0.6009455318401427,
+    "p95_abs": 1.156110722819269,
+    "max_abs": 88.9079988313951
+  },
+  "correlation_closes": 0.999999532484122,
+  "note": "Broker feeds are not identical. Differences come from liquidity providers, markup and server timestamps. The MT5 feed is used only for cross-validation and is not merged into the dataset."
+}

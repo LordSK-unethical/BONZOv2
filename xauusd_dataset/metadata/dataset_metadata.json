@@ -1,0 +1,235 @@
+{
+  "dataset_id": "xauusd_m5_dukascopy_bid_v1",
+  "title": "XAUUSD (spot gold vs USD) 5-minute OHLCV - Dukascopy BID",
+  "created_at": "2026-12-03T20:35:19.457970+00:00",
+  "instrument": {
+    "symbol": "XAUUSD",
+    "dukascopy_code": "XAU/USD",
+    "market": "Spot Gold / USD",
+    "price_side": "BID"
+  },
+  "timeframe": "M5",
+  "rows": 1700699,
+  "coverage": {
+    "first_timestamp_utc": "2003-05-05T00:00:00+00:00",
+    "last_timestamp_utc": "2026-12-03T20:25:00+00:00",
+    "calendar_span_days": 8613.9
+  },
+  "schema": [
+    {
+      "name": "timestamp",
+      "type": "timestamp[ms, UTC]",
+      "description": "candle opening time"
+    },
+    {
+      "name": "open",
+      "type": "float64",
+      "description": "BID open"
+    },
+    {
+      "name": "high",
+      "type": "float64",
+      "description": "BID high"
+    },
+    {
+      "name": "low",
+      "type": "float64",
+      "description": "BID low"
+    },
+    {
+      "name": "close",
+      "type": "float64",
+      "description": "BID close"
+    },
+    {
+      "name": "volume",
+      "type": "float64",
+      "description": "Dukascopy native volume"
+    }
+  ],
+  "time_convention": "UTC, candle open timestamp, 5-minute grid (300,000 ms)",
+  "price_precision": "as published by Dukascopy (typically 3 decimals), stored float64, no rounding",
+  "volume": {
+    "type": "provider_native_volume",
+    "definition": "Dukascopy's own aggregated volume for the candle, returned in Dukascopy volume units (the platform reports volume in millions). It is not exchange real volume and must not be compared across providers without normalisation.",
+    "units": "Dukascopy volume units (millions)"
+  },
+  "source": {
+    "provider": "Dukascopy Bank SA",
+    "endpoint": "https://freeserv.dukascopy.com/2.0/index.php",
+    "public_api": "chart/json3 (freeserv.dukascopy.com/2.0)",
+    "instrument": "XAU/USD",
+    "offer_side": "BID",
+    "interval": "5MIN",
+    "acquisition": "paged, page size 6000, cursor = last_update (ms UTC)",
+    "retrieved_range": [
+      "2003-04-01T00:00:00+00:00",
+      "2026-12-03T20:33:22.746375+00:00"
+    ],
+    "license_note": "Dukascopy free chart data; personal/research use. Redistribution and commercial use are subject to Dukascopy terms. This dataset is for research only."
+  },
+  "provenance": {
+    "raw_pages": 295,
+    "raw_compressed_bytes": 28990381,
+    "pages_per_year": {
+      "2003": 5,
+      "2004": 9,
+      "2005": 11,
+      "2006": 12,
+      "2007": 12,
+      "2008": 16,
+      "2009": 15,
+      "2010": 15,
+      "2011": 15,
+      "2012": 14,
+      "2013": 12,
+      "2014": 13,
+      "2015": 12,
+      "2016": 12,
+      "2017": 12,
+      "2018": 12,
+      "2019": 12,
+      "2020": 13,
+      "2021": 12,
+      "2022": 12,
+      "2023": 12,
+      "2024": 12,
+      "2025": 13,
+      "2026": 12
+    },
+    "manifest": "raw\\dukascopy\\xauusd_bid_5min\\manifest.jsonl",
+    "manifest_sha256": "c4ea56e0507f6c023d44485cc4fa1e36115863970779958fb3d9c92d22d487c4",
+    "duplicate_rows_removed": 163200,
+    "duplicate_conflicts": 0,
+    "partial_candles_dropped": 0
+  },
+  "files": {
+    "parquet": {
+      "path": "processed\\xauusd_m5.parquet",
+      "sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+      "rows": 1700699,
+      "compression": "snappy"
+    },
+    "csv_gz": {
+      "path": "processed\\xauusd_m5.csv.gz",
+      "sha256": "24c99fd21359483423174cee230293e9578e2ce7eea466c5226ae2f3aa33e792"
+    },
+    "sqlite": {
+      "path": "processed\\xauusd_m5.sqlite",
+      "sha256": "55d983ab45cea93d2779789fb05b8507243312aceea2aa67c21acefb96fb94b4"
+    }
+  },
+  "quality": {
+    "checks": {
+      "null_cells": 0,
+      "non_finite_prices": 0,
+      "non_finite_volume": 0,
+      "non_positive_prices": 0,
+      "negative_volume": 0,
+      "high_below_open": 0,
+      "high_below_close": 0,
+      "low_above_open": 0,
+      "low_above_close": 0,
+      "high_below_low": 0,
+      "off_grid_timestamps": 0,
+      "duplicate_timestamps": 0,
+      "ordering_violations": 0,
+      "zero_range_candles": 628
+    },
+    "rows_with_ohlc_violation": 0,
+    "gaps": 24263,
+    "gaps_by_class": {
+      "weekend": 991,
+      "holiday_or_suspension": 366,
+      "intraday_thin": 18324,
+      "daily_session_break": 3140,
+      "unexpected_gap": 1442
+    },
+    "flagged_jumps": 7412,
+    "flagged_abnormal_ranges": 410,
+    "rows_flagged": 7467,
+    "days_covered": 7589
+  },
+  "limitations": [
+    "5,000,000 M5 rows cannot be obtained from genuine history: the instrument has only ~23.6 years of electronic 5-minute data (~1.7M bars).",
+    "Single-provider series (Dukascopy BID). Other brokers quote different XAUUSD prices and volumes.",
+    "Volume is Dukascopy provider-native, not exchange real volume.",
+    "Early-era liquidity (2003-2005) is sparse; gaps are preserved and flagged, not filled.",
+    "No synthetic, interpolated, forward-filled or duplicated candles are present."
+  ],
+  "build": {
+    "built_at": "2026-12-03T20:33:50.102879+00:00",
+    "source_pages": 295,
+    "rows_parsed": 1863899,
+    "duplicate_rows_removed": 163200,
+    "duplicate_conflicts": 0,
+    "rows_dropped_partial": 0,
+    "rows_final": 1700699,
+    "first_timestamp": "2003-05-05T00:00:00+00:00",
+    "last_timestamp": "2026-12-03T20:25:00+00:00",
+    "per_year": {
+      "2003": 35688,
+      "2004": 65511,
+      "2005": 72204,
+      "2006": 74904,
+      "2007": 76851,
+      "2008": 78236,
+      "2009": 78019,
+      "2010": 77791,
+      "2011": 77908,
+      "2012": 76863,
+      "2013": 70795,
+      "2014": 70572,
+      "2015": 70856,
+      "2016": 70883,
+      "2017": 70592,
+      "2018": 70843,
+      "2019": 70859,
+      "2020": 71117,
+      "2021": 70878,
+      "2022": 70941,
+      "2023": 70638,
+      "2024": 71172,
+      "2025": 70906,
+      "2026": 65672
+    },
+    "elapsed_seconds": 26.0,
+    "outputs": {
+      "parquet": {
+        "path": "processed\\xauusd_m5.parquet",
+        "sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d"
+      },
+      "csv_gz": {
+        "path": "processed\\xauusd_m5.csv.gz",
+        "sha256": "24c99fd21359483423174cee230293e9578e2ce7eea466c5226ae2f3aa33e792"
+      },
+      "sqlite": {
+        "path": "processed\\xauusd_m5.sqlite",
+        "sha256": "55d983ab45cea93d2779789fb05b8507243312aceea2aa67c21acefb96fb94b4"
+      }
+    }
+  },
+  "cross_validation": {
+    "source": "WinProfx-Live / MetaTrader 5",
+    "role": "independent audit only; never merged",
+    "offset_schedule": [
+      {
+        "from": "2025-07-09",
+        "to": "2026-10-30",
+        "offset_hours": 3,
+        "days": 340
+      },
+      {
+        "from": "2026-11-02",
+        "to": "2026-12-03",
+        "offset_hours": 2,
+        "days": 24
+      }
+    ],
+    "overlapping_bars": 98898,
+    "close_correlation": 0.999999532484122,
+    "median_diff_usd": 0.2450000000003456,
+    "median_diff_bps": 0.6009455318401427,
+    "p95_abs_diff_usd": 0.5020000000004075
+  }
+}

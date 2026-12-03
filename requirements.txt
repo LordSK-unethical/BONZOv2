@@ -1,0 +1,13 @@
+# Runtime for the XAUUSD M5 pipeline.
+# Python 3.15 for the main pipeline; MetaTrader5 only installs on Python 3.13.
+
+requests==2.34.2
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+
+# Optional: only needed for ad-hoc Dukascopy client experiments.
+dukascopy-python==7.0.0
+
+# Optional cross-check only:
+#   py -3.13 -m pip install MetaTrader5

@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-12-03T20:35:45.003213+00:00",
+  "rows": 1700699,
+  "first_timestamp": "2003-05-05 00:00:00+00:00",
+  "last_timestamp": "2026-12-03 20:25:00+00:00",
+  "raw_pages": 295,
+  "raw_rows_total": 1863899,
+  "hashes": {
+    "parquet": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "csv_gz": "24c99fd21359483423174cee230293e9578e2ce7eea466c5226ae2f3aa33e792",
+    "sqlite": "55d983ab45cea93d2779789fb05b8507243312aceea2aa67c21acefb96fb94b4"
+  },
+  "sqlite_indexes": [
+    "idx_candles_timestamp"
+  ],
+  "failures": [],
+  "passed": true
+}

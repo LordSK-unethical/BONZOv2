@@ -1,0 +1,34 @@
+{
+  "retrieved_at": "2026-12-03T20:33:57.754218+00:00",
+  "symbol": "XAUUSD",
+  "timeframe": "M5",
+  "bars": 100000,
+  "first_server_time": "2025-07-09T11:50:00+00:00",
+  "last_server_time": "2026-12-03T22:30:00+00:00",
+  "note": "MT5 bar times are broker server time (offset resolved during cross-validation). tick_volume is the broker tick count; real_volume is broker real volume (0 for this CFD feed).",
+  "symbol_info": {
+    "name": "XAUUSD",
+    "description": "Gold vs US Dollar / Spot",
+    "path": "Metals\\XAUUSD",
+    "digits": 2,
+    "point": 0.01,
+    "spread": 17,
+    "trade_contract_size": 100.0,
+    "currency_base": "XAU",
+    "currency_profit": "USD",
+    "trade_mode": 4
+  },
+  "account": {
+    "login": 30275129,
+    "server": "Winprofx-Live",
+    "currency": "USD",
+    "leverage": 500
+  },
+  "terminal": {
+    "company": "MetaQuotes Ltd.",
+    "name": "MetaTrader 5",
+    "build": 6368,
+    "maxbars": 100000,
+    "connected": true
+  }
+}

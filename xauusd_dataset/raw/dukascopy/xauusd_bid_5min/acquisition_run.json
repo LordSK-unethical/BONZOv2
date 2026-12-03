@@ -1,0 +1,14 @@
+{
+  "run_at": "2026-12-03T20:33:23.495010+00:00",
+  "range": [
+    "2003-04-01T00:00:00+00:00",
+    "2026-12-03T20:33:22.746375+00:00"
+  ],
+  "slices_total": 73,
+  "slices_pending_at_start": 1,
+  "pages_written_this_run": 1,
+  "rows_downloaded_this_run": 3,
+  "compressed_bytes_this_run": 147,
+  "errors": [],
+  "elapsed_seconds": 0.7
+}

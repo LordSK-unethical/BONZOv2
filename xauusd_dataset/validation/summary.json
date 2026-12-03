@@ -1,0 +1,51 @@
+{
+  "validated_at": "2026-12-03T20:35:15.712490+00:00",
+  "rows": 1700699,
+  "first_timestamp": "2003-05-05T00:00:00+00:00",
+  "last_timestamp": "2026-12-03T20:25:00+00:00",
+  "span_days": 8613.9,
+  "checks": {
+    "null_cells": 0,
+    "non_finite_prices": 0,
+    "non_finite_volume": 0,
+    "non_positive_prices": 0,
+    "negative_volume": 0,
+    "high_below_open": 0,
+    "high_below_close": 0,
+    "low_above_open": 0,
+    "low_above_close": 0,
+    "high_below_low": 0,
+    "off_grid_timestamps": 0,
+    "duplicate_timestamps": 0,
+    "ordering_violations": 0,
+    "zero_range_candles": 628
+  },
+  "rows_with_ohlc_violation": 0,
+  "gap_count": 24263,
+  "gaps_by_class": {
+    "weekend": 991,
+    "holiday_or_suspension": 366,
+    "intraday_thin": 18324,
+    "daily_session_break": 3140,
+    "unexpected_gap": 1442
+  },
+  "jump_count": 7412,
+  "jump_sigma_log_return": 0.00041537534697869393,
+  "abnormal_range_count": 410,
+  "range_p999_pct": 0.6880761302535955,
+  "rows_flagged": 7467,
+  "days_covered": 7589,
+  "saturday_candles": 3648,
+  "weekday_medians": {
+    "Friday": 259.0,
+    "Monday": 276.0,
+    "Saturday": 12.0,
+    "Sunday": 24.0,
+    "Thursday": 276.0,
+    "Tuesday": 276.0,
+    "Wednesday": 276.0
+  },
+  "price_min": 339.395,
+  "price_max": 5587.628,
+  "volume_total": 238767.843224
+}

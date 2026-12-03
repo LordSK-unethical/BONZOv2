@@ -1,0 +1,52 @@
+{
+  "built_at": "2026-12-03T20:33:50.102879+00:00",
+  "source_pages": 295,
+  "rows_parsed": 1863899,
+  "duplicate_rows_removed": 163200,
+  "duplicate_conflicts": 0,
+  "rows_dropped_partial": 0,
+  "rows_final": 1700699,
+  "first_timestamp": "2003-05-05T00:00:00+00:00",
+  "last_timestamp": "2026-12-03T20:25:00+00:00",
+  "per_year": {
+    "2003": 35688,
+    "2004": 65511,
+    "2005": 72204,
+    "2006": 74904,
+    "2007": 76851,
+    "2008": 78236,
+    "2009": 78019,
+    "2010": 77791,
+    "2011": 77908,
+    "2012": 76863,
+    "2013": 70795,
+    "2014": 70572,
+    "2015": 70856,
+    "2016": 70883,
+    "2017": 70592,
+    "2018": 70843,
+    "2019": 70859,
+    "2020": 71117,
+    "2021": 70878,
+    "2022": 70941,
+    "2023": 70638,
+    "2024": 71172,
+    "2025": 70906,
+    "2026": 65672
+  },
+  "elapsed_seconds": 26.0,
+  "outputs": {
+    "parquet": {
+      "path": "processed\\xauusd_m5.parquet",
+      "sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d"
+    },
+    "csv_gz": {
+      "path": "processed\\xauusd_m5.csv.gz",
+      "sha256": "24c99fd21359483423174cee230293e9578e2ce7eea466c5226ae2f3aa33e792"
+    },
+    "sqlite": {
+      "path": "processed\\xauusd_m5.sqlite",
+      "sha256": "55d983ab45cea93d2779789fb05b8507243312aceea2aa67c21acefb96fb94b4"
+    }
+  }
+}
