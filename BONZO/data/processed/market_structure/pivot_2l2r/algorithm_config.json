@@ -1,0 +1,105 @@
+{
+  "name": "BONZO Fractal / Pivot (2L/2R) market structure",
+  "package_version": "0.1.0",
+  "pipeline": "pivot_2l2r",
+  "instrument": "XAUUSD",
+  "timeframe": "M5",
+  "price_side": "BID",
+  "input": {
+    "path": "xauusd_dataset\\processed\\xauusd_m5.parquet",
+    "required_columns": [
+      "timestamp",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "rows": 1700699,
+    "timestamp_semantics": "candle open timestamp, UTC"
+  },
+  "pivot": {
+    "left": 2,
+    "right": 2,
+    "equality_tolerance": 0.0,
+    "strict": true,
+    "method": "fractal_pivot",
+    "pivot_high": "high[i] > high[i-k] and high[i] > high[i+k] for every k in 1..left and 1..right",
+    "pivot_low": "low[i] < low[i-k] and low[i] < low[i+k] for every k in 1..left and 1..right",
+    "comparison": "strict",
+    "confirmation": "candle i+right fully completed",
+    "dual_pivot_policy": "raw pivot only; excluded from the alternating structural sequence",
+    "same_type_policy": "retain the most extreme candidate in a run of consecutive same-type pivots; keep the earlier candidate on an exact extreme tie"
+  },
+  "strict_comparisons": {
+    "pivot_high": "high[i] > high[i-k] for k in 1..left and high[i] > high[i+k] for k in 1..right",
+    "pivot_low": "low[i] < low[i-k] for k in 1..left and low[i] < low[i+k] for k in 1..right",
+    "equality_is_not_a_pivot": true,
+    "no_greater_or_equal_fallback": true
+  },
+  "confirmation": {
+    "rule": "candle i+right must be complete before the pivot is emitted",
+    "available_at": "close of candle i+right",
+    "confirmation_delay_bars": 2,
+    "nominal_minutes": 10,
+    "note": "wall-clock delay can exceed the nominal value across timestamp gaps",
+    "never_emitted_before_confirmation": true
+  },
+  "classification": {
+    "reference": "previous accepted structural pivot of the same type only",
+    "high_labels": [
+      "HH",
+      "LH",
+      "EQH"
+    ],
+    "low_labels": [
+      "HL",
+      "LL",
+      "EQL"
+    ],
+    "first_high": "unclassified",
+    "first_low": "unclassified",
+    "equality_tolerance": 0.0,
+    "equality_tolerance_units": "price",
+    "comparison": "price > previous + tolerance => HH/HL; price < previous - tolerance => LH/LL; otherwise EQH/EQL"
+  },
+  "structural_sequence": {
+    "alternating": true,
+    "same_type_policy": "buffer consecutive same-type raw pivots, then retain the most extreme before an opposite pivot",
+    "high_tie": "earliest pivot index wins",
+    "low_tie": "earliest pivot index wins",
+    "dropped_same_type": "retained in raw_pivots.parquet with drop_reason",
+    "sequence_number": "1-based on accepted structural points only",
+    "publication": "accepted point is attached to its own confirmation candle (i+right)"
+  },
+  "dual_pivot": {
+    "definition": "a candle whose high and low are both strict pivots in the same window",
+    "policy": "retained in raw_pivots.parquet, excluded from the alternating structural sequence, flagged as dual_pivot and drop_reason=dual_pivot_ambiguous",
+    "reason": "M5 OHLC cannot reveal whether the high or low formed first inside the candle"
+  },
+  "trend": {
+    "labels": [
+      "BULLISH",
+      "BEARISH",
+      "TRANSITIONAL",
+      "UNDETERMINED"
+    ],
+    "rule": "HH+HL => BULLISH; LH+LL => BEARISH; both sides classified otherwise => TRANSITIONAL; missing a class => UNDETERMINED",
+    "transition_flag": "true when an established trend changes; the initial UNDETERMINED -> classified change is not flagged",
+    "publication": "value stored on the confirmation candle and carried forward"
+  },
+  "timestamp_gaps": {
+    "policy": "no resampling, no filling, no synthetic candles",
+    "annotation": "gaps.csv is used only to mark candle flags",
+    "note": "pivots may span a gap; confirmation is bar-based, not wall-clock based"
+  },
+  "determinism": {
+    "stable_sort_keys": [
+      "confirm_index",
+      "pivot_index",
+      "pivot_type"
+    ],
+    "tie_break": "earliest pivot index and lowest raw_id",
+    "randomness": false
+  }
+}

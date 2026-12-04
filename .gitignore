@@ -8,6 +8,21 @@ __pycache__/
 *.log
 *.tmp
 
+# Generated training experiments, model checkpoints and archives
+BONZO/training/experiments/
+*.joblib
+*.pkl
+
+# Generated datasets / artefacts must not be committed
+*.parquet
+*.feather
+*.zip
+
+# Generated standalone visualization pages and vendored runtime binaries
+BONZO/reports/**/*.html
+BONZO/reports/**/*.min.js
+BONZO/vendor/
+
 # SQLite sidecar files
 *.sqlite-wal
 *.sqlite-shm

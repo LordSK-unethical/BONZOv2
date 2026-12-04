@@ -1,0 +1,57 @@
+{
+  "experiment_name": "bonzo_rf_binary_baseline",
+  "random_state": 42,
+  "labels": {
+    "horizon": 24,
+    "upper_multiplier": 1.0,
+    "lower_multiplier": 1.0,
+    "atr_column": "atr_14",
+    "expected_bar_minutes": 5.0,
+    "require_contiguous": true,
+    "min_atr": 0.0
+  },
+  "features": {
+    "rolling_windows": [6, 24, 72],
+    "volatility_windows": [12, 48, 288],
+    "range_windows": [12, 48, 288],
+    "momentum_windows": [6, 24, 72],
+    "structure_windows": [24],
+    "atr_column": "atr_14",
+    "include_atr_structure": true,
+    "include_session": true,
+    "include_streaks": true
+  },
+  "split": {
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "embargo_bars": 24,
+    "purge_bars": null
+  },
+  "model": {
+    "random_state": 42,
+    "calibration_bins": 10,
+    "permutation_sample_size": 5000,
+    "permutation_repeats": 3,
+    "decision_threshold": 0.5,
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": 20,
+      "min_samples_split": 100,
+      "min_samples_leaf": 50,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "max_samples": 0.7,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "criterion": "gini"
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 2000,
+      "solver": "lbfgs",
+      "class_weight": "balanced",
+      "tol": 0.0001
+    }
+  }
+}

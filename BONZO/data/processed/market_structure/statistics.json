@@ -1,0 +1,520 @@
+{
+  "generated_at": "2026-12-03T22:48:22.589416+00:00",
+  "definitions": {
+    "confirmed_swing": "a swing point published on its confirmation bar",
+    "confirmation_delay_bars": "confirm_index - extreme_index",
+    "confirmation_delay_minutes": "(confirm_ts - extreme_ts) / 60000; gaps make this exceed bars*5",
+    "sessions": "fixed UTC buckets for description only; DST/exchange sessions are not modelled",
+    "trend_distribution": "per-bar structural trend published on confirmation bars",
+    "classification_fraction_denominator": "all confirmed swings, including first unclassified high/low"
+  },
+  "swings": {
+    "total": 188743,
+    "highs": 94372,
+    "lows": 94371,
+    "classification_counts": {
+      "HL": 49384,
+      "LH": 48990,
+      "HH": 45213,
+      "LL": 44810,
+      "EQL": 176,
+      "EQH": 168,
+      "": 2
+    },
+    "classification_fractions": {
+      "HL": 0.26164678954981113,
+      "LH": 0.25955929491424845,
+      "HH": 0.23954795674541574,
+      "LL": 0.23741277822223872,
+      "EQL": 0.0009324849133477798,
+      "EQH": 0.0008900992354683352,
+      "": 1.0596419469861134e-05
+    }
+  },
+  "trend": {
+    "bars": 1700699,
+    "counts": {
+      "UNDETERMINED": 189,
+      "BULLISH": 549232,
+      "BEARISH": 533192,
+      "TRANSITIONAL": 618086
+    },
+    "fractions": {
+      "UNDETERMINED": 0.00011113077622789217,
+      "BULLISH": 0.3229448597312046,
+      "BEARISH": 0.3135134435899592,
+      "TRANSITIONAL": 0.3634305659026083
+    },
+    "changes": 95405,
+    "runs": 95406,
+    "run_length_bars": {
+      "count": 95406,
+      "min": 1.0,
+      "p1": 1.0,
+      "p5": 2.0,
+      "p25": 6.0,
+      "median": 12.0,
+      "mean": 17.82591241640987,
+      "std": 20.25850783733699,
+      "p75": 23.0,
+      "p90": 40.0,
+      "p95": 55.0,
+      "p99": 96.0,
+      "p99_9": 186.0,
+      "max": 441.0
+    }
+  },
+  "confirmation_delays": {
+    "overall_bars": {
+      "count": 188743,
+      "min": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 1.0,
+      "median": 2.0,
+      "mean": 3.2292005531330963,
+      "std": 3.664792070737069,
+      "p75": 4.0,
+      "p90": 7.0,
+      "p95": 9.0,
+      "p99": 17.0,
+      "p99_9": 40.0,
+      "max": 176.0
+    },
+    "overall_minutes": {
+      "count": 188743,
+      "min": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 5.0,
+      "median": 10.0,
+      "mean": 25.113275724132816,
+      "std": 155.5910225389743,
+      "p75": 20.0,
+      "p90": 35.0,
+      "p95": 50.0,
+      "p99": 110.0,
+      "p99_9": 2945.0,
+      "max": 4600.0
+    },
+    "by_swing_type": {
+      "HIGH": {
+        "bars": {
+          "count": 94372,
+          "min": 0.0,
+          "p1": 0.0,
+          "p5": 0.0,
+          "p25": 1.0,
+          "median": 2.0,
+          "mean": 3.3911011740770567,
+          "std": 3.8669620595966214,
+          "p75": 4.0,
+          "p90": 7.0,
+          "p95": 9.0,
+          "p99": 18.0,
+          "p99_9": 41.0,
+          "max": 176.0
+        },
+        "minutes": {
+          "count": 94372,
+          "min": 0.0,
+          "p1": 0.0,
+          "p5": 0.0,
+          "p25": 5.0,
+          "median": 10.0,
+          "mean": 24.54001186792693,
+          "std": 143.26355115222617,
+          "p75": 20.0,
+          "p90": 35.0,
+          "p95": 50.0,
+          "p99": 115.0,
+          "p99_9": 2945.0,
+          "max": 4385.0
+        }
+      },
+      "LOW": {
+        "bars": {
+          "count": 94371,
+          "min": 0.0,
+          "p1": 0.0,
+          "p5": 0.0,
+          "p25": 1.0,
+          "median": 2.0,
+          "mean": 3.0672982166131546,
+          "std": 3.4431912062115657,
+          "p75": 4.0,
+          "p90": 6.0,
+          "p95": 9.0,
+          "p99": 16.0,
+          "p99_9": 38.0,
+          "max": 82.0
+        },
+        "minutes": {
+          "count": 94371,
+          "min": 0.0,
+          "p1": 0.0,
+          "p5": 0.0,
+          "p25": 5.0,
+          "median": 10.0,
+          "mean": 25.686545654915175,
+          "std": 167.00918916651412,
+          "p75": 20.0,
+          "p90": 35.0,
+          "p95": 50.0,
+          "p99": 110.0,
+          "p99_9": 2945.0,
+          "max": 4600.0
+        }
+      }
+    },
+    "longest": [
+      {
+        "swing": "HIGH",
+        "classification": "LH",
+        "extreme_time": "2005-07-04T08:35:00+00:00",
+        "confirm_time": "2005-07-04T23:40:00+00:00",
+        "delay_bars": 176,
+        "delay_minutes": 905.0
+      },
+      {
+        "swing": "HIGH",
+        "classification": "HH",
+        "extreme_time": "2006-01-16T15:05:00+00:00",
+        "confirm_time": "2006-01-16T23:55:00+00:00",
+        "delay_bars": 100,
+        "delay_minutes": 530.0
+      },
+      {
+        "swing": "HIGH",
+        "classification": "LH",
+        "extreme_time": "2005-02-25T03:15:00+00:00",
+        "confirm_time": "2005-02-25T10:35:00+00:00",
+        "delay_bars": 86,
+        "delay_minutes": 440.0
+      },
+      {
+        "swing": "HIGH",
+        "classification": "HH",
+        "extreme_time": "2005-06-01T01:30:00+00:00",
+        "confirm_time": "2005-06-01T08:30:00+00:00",
+        "delay_bars": 84,
+        "delay_minutes": 420.0
+      },
+      {
+        "swing": "LOW",
+        "classification": "LL",
+        "extreme_time": "2005-12-26T12:15:00+00:00",
+        "confirm_time": "2005-12-26T19:40:00+00:00",
+        "delay_bars": 82,
+        "delay_minutes": 445.0
+      }
+    ],
+    "longest_by_minutes": [
+      {
+        "swing": "LOW",
+        "classification": "HL",
+        "extreme_time": "2020-12-24T18:20:00+00:00",
+        "confirm_time": "2020-12-27T23:00:00+00:00",
+        "delay_bars": 5,
+        "delay_minutes": 4600.0
+      },
+      {
+        "swing": "LOW",
+        "classification": "HL",
+        "extreme_time": "2018-03-29T20:35:00+00:00",
+        "confirm_time": "2018-04-01T22:00:00+00:00",
+        "delay_bars": 5,
+        "delay_minutes": 4405.0
+      },
+      {
+        "swing": "LOW",
+        "classification": "LL",
+        "extreme_time": "2017-12-29T21:40:00+00:00",
+        "confirm_time": "2018-01-01T23:00:00+00:00",
+        "delay_bars": 4,
+        "delay_minutes": 4400.0
+      },
+      {
+        "swing": "LOW",
+        "classification": "HL",
+        "extreme_time": "2023-12-29T21:45:00+00:00",
+        "confirm_time": "2024-01-01T23:00:00+00:00",
+        "delay_bars": 3,
+        "delay_minutes": 4395.0
+      },
+      {
+        "swing": "LOW",
+        "classification": "HL",
+        "extreme_time": "2020-12-31T21:50:00+00:00",
+        "confirm_time": "2021-01-03T23:00:00+00:00",
+        "delay_bars": 2,
+        "delay_minutes": 4390.0
+      }
+    ]
+  },
+  "sessions": {
+    "by_confirmation": {
+      "Asia (00-07 UTC)": {
+        "swings": 66179,
+        "fraction_of_swings": 0.35063022204797,
+        "bars": 582796,
+        "swings_per_1000_bars": 113.55431403098169
+      },
+      "Late (21-23 UTC)": {
+        "swings": 19069,
+        "fraction_of_swings": 0.10103156143539098,
+        "bars": 170808,
+        "swings_per_1000_bars": 111.6399700248232
+      },
+      "London (08-12 UTC)": {
+        "swings": 43388,
+        "fraction_of_swings": 0.22987872397916745,
+        "bars": 364813,
+        "swings_per_1000_bars": 118.93216524630427
+      },
+      "London/NY overlap (13-15 UTC)": {
+        "swings": 27436,
+        "fraction_of_swings": 0.14536168228755503,
+        "bars": 218974,
+        "swings_per_1000_bars": 125.29341382995241
+      },
+      "New York (16-20 UTC)": {
+        "swings": 32671,
+        "fraction_of_swings": 0.17309781024991655,
+        "bars": 363308,
+        "swings_per_1000_bars": 89.92645358758959
+      }
+    },
+    "by_extreme": {
+      "Asia (00-07 UTC)": {
+        "swings": 66388,
+        "fraction_of_swings": 0.3517375478825705,
+        "bars": 582796,
+        "swings_per_1000_bars": 113.91293008188114
+      },
+      "Late (21-23 UTC)": {
+        "swings": 18407,
+        "fraction_of_swings": 0.09752414659086694,
+        "bars": 170808,
+        "swings_per_1000_bars": 107.7642733361435
+      },
+      "London (08-12 UTC)": {
+        "swings": 43260,
+        "fraction_of_swings": 0.2292005531330963,
+        "bars": 364813,
+        "swings_per_1000_bars": 118.58130055672358
+      },
+      "London/NY overlap (13-15 UTC)": {
+        "swings": 27780,
+        "fraction_of_swings": 0.14718426643637114,
+        "bars": 218974,
+        "swings_per_1000_bars": 126.86437659265484
+      },
+      "New York (16-20 UTC)": {
+        "swings": 32908,
+        "fraction_of_swings": 0.1743534859570951,
+        "bars": 363308,
+        "swings_per_1000_bars": 90.57879264976273
+      }
+    }
+  },
+  "atr": {
+    "valid_bars": 1700686,
+    "warmup_nan_bars": 13,
+    "usd": {
+      "count": 1700686,
+      "min": 0.028167072166995134,
+      "p1": 0.25368083242950923,
+      "p5": 0.39946570533195735,
+      "p25": 0.6805147984834155,
+      "median": 0.9288451470709587,
+      "mean": 1.3237140488947867,
+      "std": 1.5020129178594552,
+      "p75": 1.3806843153076938,
+      "p90": 2.363122665159038,
+      "p95": 3.6887723375286843,
+      "p99": 7.2870506912736275,
+      "p99_9": 16.235682344389915,
+      "max": 62.38911097120685
+    },
+    "percent_of_close": {
+      "count": 1700686,
+      "min": 0.0017629044150910488,
+      "p1": 0.02061993037361349,
+      "p5": 0.029649740169196987,
+      "p25": 0.05015099367972129,
+      "median": 0.07660703561293827,
+      "mean": 0.09781947971443149,
+      "std": 0.0646292403898457,
+      "p75": 0.1326564844918711,
+      "p90": 0.19339958023334292,
+      "p95": 0.21844778492001088,
+      "p99": 0.28162858947798297,
+      "p99_9": 0.46005196451570074,
+      "max": 1.2681285287448856
+    },
+    "at_confirmation": {
+      "count": 188743,
+      "min": 0.032995918532732336,
+      "p1": 0.27681312948716785,
+      "p5": 0.3991446999119821,
+      "p25": 0.6683225754472902,
+      "median": 0.9641523403161231,
+      "mean": 1.3869028689475755,
+      "std": 1.5936258706813116,
+      "p75": 1.4794877089448808,
+      "p90": 2.5390955216392768,
+      "p95": 3.905405764800304,
+      "p99": 7.650911512056937,
+      "p99_9": 17.051565617987656,
+      "max": 61.94135027668429
+    },
+    "at_extreme": {
+      "count": 188742,
+      "min": 0.032995918532732336,
+      "p1": 0.27984423774478584,
+      "p5": 0.4030662663693309,
+      "p25": 0.674317620956932,
+      "median": 0.9722973078725446,
+      "mean": 1.3978149729138418,
+      "std": 1.5987165413698319,
+      "p75": 1.4925263001600944,
+      "p90": 2.5602922404042627,
+      "p95": 3.9264300941772126,
+      "p99": 7.69952654291548,
+      "p99_9": 17.26667847264926,
+      "max": 61.94135027668429
+    }
+  },
+  "gaps_and_abnormal": {
+    "definitions": {
+      "gap": "a missing candle interval; first bar after the gap is the gap boundary",
+      "near_gap": "a gap boundary within +/- 5 bars of the event",
+      "flagged_row": "dataset validation flag (jump and/or abnormal range)",
+      "abnormal_range": "range_pct above the dataset p99.9 threshold",
+      "zero_range": "high == low"
+    },
+    "gap_count_from_timestamps": 24263,
+    "gap_count_from_validation": 24263,
+    "gap_minutes": {
+      "count": 24263,
+      "min": 10.0,
+      "p1": 10.0,
+      "p5": 10.0,
+      "p25": 10.0,
+      "median": 10.0,
+      "mean": 165.75732596958332,
+      "std": 623.3429952130806,
+      "p75": 25.0,
+      "p90": 65.0,
+      "p95": 2284.499999999989,
+      "p99": 2945.0,
+      "p99_9": 4383.690000000006,
+      "max": 4590.0
+    },
+    "gap_classes": {
+      "intraday_thin": 18324,
+      "daily_session_break": 3140,
+      "unexpected_gap": 1442,
+      "weekend": 991,
+      "holiday_or_suspension": 366
+    },
+    "flagged_rows": 7467,
+    "flagged_flag_counts": {
+      "jump": 7057,
+      "jump;range": 355,
+      "range": 55
+    },
+    "abnormal_range_rows": 410,
+    "zero_range_candles": 628,
+    "base_rates": {
+      "flagged_rows_fraction": 0.004390547651289264,
+      "abnormal_ranges_fraction": 0.00024107734525627403,
+      "zero_range_fraction": 0.00036925993370961,
+      "near_gap_bar_fraction": 0.06965782892798784
+    },
+    "around_swings": {
+      "gap_near_extreme": {
+        "count": 9697,
+        "fraction_of_swings": 0.05137673979962171
+      },
+      "gap_near_confirmation": {
+        "count": 9864,
+        "fraction_of_swings": 0.05226154082535511
+      },
+      "gap_on_extreme_bar": {
+        "count": 2335,
+        "fraction_of_swings": 0.012371319731062874
+      },
+      "gap_on_confirmation_bar": {
+        "count": 2657,
+        "fraction_of_swings": 0.014077343265710517
+      },
+      "flagged_extreme": {
+        "count": 1826,
+        "fraction_of_swings": 0.009674530975983215
+      },
+      "flagged_confirmation": {
+        "count": 2682,
+        "fraction_of_swings": 0.014209798509083781
+      },
+      "abnormal_range_extreme": {
+        "count": 256,
+        "fraction_of_swings": 0.001356341692142225
+      },
+      "abnormal_range_confirmation": {
+        "count": 191,
+        "fraction_of_swings": 0.0010119580593717383
+      },
+      "zero_range_extreme": {
+        "count": 36,
+        "fraction_of_swings": 0.00019073555045750042
+      },
+      "zero_range_confirmation": {
+        "count": 48,
+        "fraction_of_swings": 0.0002543140672766672
+      },
+      "any_flagged_or_abnormal_at_extreme_or_confirmation": {
+        "count": 3828,
+        "fraction_of_swings": 0.02028154686531421
+      }
+    },
+    "examples_longest_gaps": [
+      {
+        "from": "2015-12-24 18:30:00+00:00",
+        "to": "2015-12-27 23:00:00+00:00",
+        "gap_minutes": 4590.0,
+        "class": "weekend"
+      },
+      {
+        "from": "2020-12-24 18:40:00+00:00",
+        "to": "2020-12-27 23:00:00+00:00",
+        "gap_minutes": 4580.0,
+        "class": "weekend"
+      },
+      {
+        "from": "2013-03-28 20:55:00+00:00",
+        "to": "2013-03-31 22:00:00+00:00",
+        "gap_minutes": 4385.0,
+        "class": "weekend"
+      },
+      {
+        "from": "2015-12-31 21:55:00+00:00",
+        "to": "2016-01-03 23:00:00+00:00",
+        "gap_minutes": 4385.0,
+        "class": "weekend"
+      },
+      {
+        "from": "2016-03-24 20:55:00+00:00",
+        "to": "2016-03-27 22:00:00+00:00",
+        "gap_minutes": 4385.0,
+        "class": "weekend"
+      }
+    ]
+  },
+  "observations": [
+    "Gap boundaries within +/-5 bars cover 6.97% of all bars; the same window covers 5.14% of swing extremes and 5.23% of confirmation bars.",
+    "Flagged rows are 0.44% of all bars, 0.97% of swing extremes and 1.42% of confirmation bars.",
+    "2657 confirmations occur on the first bar after a gap; 2335 extremes do. These are descriptive co-occurrences, not causal claims."
+  ]
+}

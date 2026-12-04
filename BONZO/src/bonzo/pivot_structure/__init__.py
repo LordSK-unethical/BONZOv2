@@ -1,0 +1,90 @@
+"""Independent Fractal / Pivot (2L/2R) market-structure baseline for BONZO.
+
+This package is deliberately separate from ``bonzo.market_structure`` (the ATR
+engine).  It does not import, call or modify the ATR implementation, and its
+outputs live in ``BONZO/data/processed/market_structure/pivot_2l2r/``.
+"""
+
+from .classification import (
+    CLASS_EQH,
+    CLASS_EQL,
+    CLASS_HH,
+    CLASS_HL,
+    CLASS_LH,
+    CLASS_LL,
+    CLASS_NONE,
+    DROP_DUAL,
+    DROP_EQUAL_EXTREME,
+    DROP_LESS_EXTREME,
+    TREND_BEARISH,
+    TREND_BULLISH,
+    TREND_ORDER,
+    TREND_TRANSITIONAL,
+    TREND_UNDETERMINED,
+    StructuralDecision,
+    StructuralPoint,
+    StructuralSequencer,
+    build_structure,
+    build_structural_series,
+    classify_high,
+    classify_low,
+    trend_from_classes,
+)
+from .config import PivotConfig
+from .detector import (
+    PIVOT_HIGH,
+    PIVOT_LOW,
+    PIVOT_TYPES,
+    RAW_COLUMNS,
+    RAW_CORE_COLUMNS,
+    PivotStreamDetector,
+    detect_raw_pivots,
+    frames_equal,
+    to_utc,
+    valid_ohlc_mask,
+)
+from .processing import (
+    PivotIncrementalProcessor,
+    PivotProcessingResult,
+    process_candles,
+)
+
+__all__ = [
+    "PivotConfig",
+    "PivotProcessingResult",
+    "PivotIncrementalProcessor",
+    "process_candles",
+    "PIVOT_HIGH",
+    "PIVOT_LOW",
+    "PIVOT_TYPES",
+    "RAW_COLUMNS",
+    "RAW_CORE_COLUMNS",
+    "PivotStreamDetector",
+    "detect_raw_pivots",
+    "frames_equal",
+    "to_utc",
+    "valid_ohlc_mask",
+    "CLASS_NONE",
+    "CLASS_HH",
+    "CLASS_HL",
+    "CLASS_LH",
+    "CLASS_LL",
+    "CLASS_EQH",
+    "CLASS_EQL",
+    "TREND_UNDETERMINED",
+    "TREND_BULLISH",
+    "TREND_BEARISH",
+    "TREND_TRANSITIONAL",
+    "TREND_ORDER",
+    "DROP_DUAL",
+    "DROP_LESS_EXTREME",
+    "DROP_EQUAL_EXTREME",
+    "StructuralPoint",
+    "StructuralDecision",
+    "StructuralSequencer",
+    "build_structure",
+    "build_structural_series",
+    "classify_high",
+    "classify_low",
+    "trend_from_classes",
+]

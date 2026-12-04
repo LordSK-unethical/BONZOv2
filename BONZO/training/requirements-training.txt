@@ -1,0 +1,7 @@
+# BONZO binary training dependencies (CPU only).
+# LightGBM, XGBoost and neural-network frameworks are intentionally absent.
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15
+scikit-learn>=1.4
+joblib>=1.3

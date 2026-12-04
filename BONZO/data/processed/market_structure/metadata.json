@@ -1,0 +1,329 @@
+{
+  "status": "passed",
+  "created_at": "2026-12-03T22:48:25.139850+00:00",
+  "source": {
+    "path": "xauusd_dataset\\processed\\xauusd_m5.parquet",
+    "sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "sha256_expected": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "unchanged": true,
+    "rows": 1700699,
+    "first_timestamp": "2003-05-05T00:00:00+00:00",
+    "last_timestamp": "2026-12-03T20:25:00+00:00",
+    "columns": [
+      "timestamp",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "size_mb": 40.92
+  },
+  "output": {
+    "directory": "BONZO\\data\\processed\\market_structure",
+    "enriched_parquet": {
+      "path": "BONZO\\data\\processed\\market_structure\\xauusd_m5_market_structure.parquet",
+      "rows": 1700699,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "atr_14",
+        "leg_direction",
+        "leg_start_time",
+        "leg_extreme_time",
+        "leg_extreme_price",
+        "next_reversal_trigger",
+        "swing_type",
+        "swing_class",
+        "swing_price",
+        "swing_extreme_time",
+        "swing_confirm_time",
+        "swing_extreme_index",
+        "trend",
+        "trend_transition",
+        "confirmed_swing_count"
+      ],
+      "size_mb": 97.67,
+      "sha256": "346a2a40e18c1989639e9d85d738cb37437a641c6be54081bc1ec057c9f7cbb8"
+    },
+    "swings_parquet": {
+      "path": "BONZO\\data\\processed\\market_structure\\swings.parquet",
+      "rows": 188743,
+      "size_mb": 13.41,
+      "sha256": "bc8657a6d1f2e256d0d5b5bb326cf842eceadc3fa3d9d9e87b96c1bd6032c607"
+    },
+    "statistics_json": "BONZO\\data\\processed\\market_structure\\statistics.json",
+    "algorithm_config": "BONZO\\data\\processed\\market_structure\\algorithm_config.json",
+    "checksums": "BONZO\\data\\processed\\market_structure\\checksums.sha256",
+    "processing_report": "BONZO\\data\\processed\\market_structure\\processing_report.md"
+  },
+  "algorithm": {
+    "name": "BONZO ATR-based market structure",
+    "package_version": "0.1.0",
+    "instrument": "XAUUSD",
+    "timeframe": "M5",
+    "price_side": "BID",
+    "atr": {
+      "period": 14,
+      "method": "Wilder",
+      "true_range": "max(high-low, |high-prev_close|, |low-prev_close|); tr[0]=high[0]-low[0]",
+      "seed": "arithmetic mean of the first 14 true ranges at index 13",
+      "warmup": "NaN before index 13; no filling"
+    },
+    "reversal": {
+      "multiplier": 1.5,
+      "threshold": "extreme +/- multiplier * ATR",
+      "confirmation": "close crossing the threshold",
+      "max_confirmations_per_bar": 1
+    },
+    "structure": {
+      "initial_leg": "up",
+      "new_extreme": "strict > for highs, strict < for lows",
+      "labels": {
+        "high": [
+          "HH",
+          "LH",
+          "EQH"
+        ],
+        "low": [
+          "HL",
+          "LL",
+          "EQL"
+        ],
+        "first_high_or_low": "unclassified (NONE)"
+      },
+      "trend": {
+        "BULLISH": "last high HH and last low HL",
+        "BEARISH": "last high LH and last low LL",
+        "TRANSITIONAL": "mixed or equal extremes",
+        "UNDETERMINED": "insufficient confirmed comparisons"
+      },
+      "timing": "labels and trend are published on the confirmation bar, never the extreme bar"
+    },
+    "execution": {
+      "selected_engine": "single-pass Numba kernel (ATR + swing state + labels + trend)",
+      "threads_per_series": 1,
+      "deterministic": true,
+      "chunk_validation_sizes": [
+        50000,
+        5000
+      ]
+    },
+    "parameters_modified_for_this_run": false
+  },
+  "environment": {
+    "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+    "executable": "C:\\Users\\LordSK\\Desktop\\AI Trading\\dukas\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "numba": "0.68.1",
+    "psutil": "7.2.2",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 16,
+    "physical_cpus": 8
+  },
+  "performance": {
+    "started_at": "2026-12-03T22:48:12.538112+00:00",
+    "finished_at": "2026-12-03T22:48:25.041796+00:00",
+    "phases_seconds": {
+      "source_sha256_s": 0.03351,
+      "parquet_read_s": 0.086507,
+      "prepare_arrays_s": 0.002729,
+      "compute_cold_s": 0.197215,
+      "enrich_s": 0.921582,
+      "write_enriched_s": 1.718111,
+      "write_swings_s": 0.246534,
+      "integrity_validation_s": 1.777895,
+      "statistics_s": 0.948449
+    },
+    "main_pipeline_seconds": 4.984083,
+    "full_run_seconds_including_tests": 12.503512,
+    "compute": {
+      "cold_first_call_seconds": 0.197215,
+      "warm_runs_seconds": [
+        0.041702,
+        0.040005,
+        0.040854,
+        0.040061,
+        0.041249
+      ],
+      "warm_median_seconds": 0.040854,
+      "warm_mean_seconds": 0.040774,
+      "warm_min_seconds": 0.040005,
+      "warm_max_seconds": 0.041702,
+      "cold_throughput_rows_s": 8623560.838,
+      "warm_throughput_rows_s": 41628600.312,
+      "pipeline_throughput_rows_s": 341226.032,
+      "warm_runs": 5
+    },
+    "cpu": {
+      "cold_compute_seconds": 0.1875,
+      "cold_compute_utilization_percent": 95.07,
+      "warm_compute_seconds": 0.1875,
+      "warm_compute_wall_seconds": 0.203871,
+      "warm_compute_utilization_percent": 91.97,
+      "pipeline_cpu_seconds": 9.6875,
+      "pipeline_utilization_percent": 194.37,
+      "logical_cpus": 16
+    },
+    "memory": {
+      "rss_after_imports_mb": 114.07,
+      "rss_after_compute_mb": 531.62,
+      "rss_after_writes_mb": 522.72,
+      "rss_end_mb": 896.82,
+      "sampled_peak_main_mb": 1330.03,
+      "sampled_peak_total_mb": 1330.03,
+      "peak_wset_mb": 1330.03
+    },
+    "io": {
+      "source_size_mb": 40.92,
+      "source_read_seconds": 0.086507,
+      "source_read_mb_s": 473.025,
+      "enriched_write_seconds": 1.718111,
+      "enriched_write_mb_s": 56.847,
+      "swings_write_seconds": 0.246534,
+      "output_enriched_size_mb": 97.67,
+      "output_swings_size_mb": 13.41,
+      "output_total_size_mb": 111.08
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "validation": {
+    "gates": {
+      "source_hash_matches_published": true,
+      "source_unchanged_after_processing": true,
+      "row_counts_match": true,
+      "timestamps_match_exactly": true,
+      "timestamps_strictly_increasing": true,
+      "no_duplicate_timestamps": true,
+      "ohlcv_preserved_exactly": true,
+      "atr_bit_identical_to_reference": true,
+      "atr_warmup_nan": true,
+      "atr_finite_after_warmup": true,
+      "swing_extreme_index_in_range": true,
+      "swing_confirm_index_in_range": true,
+      "swing_price_equals_bar_extreme": true,
+      "confirmation_not_before_extreme": true,
+      "swing_extreme_ts_matches": true,
+      "swing_confirm_ts_matches": true,
+      "no_swing_exposed_before_confirmation": true,
+      "swing_types_alternate": true,
+      "confirmed_count_monotonic": true,
+      "trend_changes_only_on_confirmation": true,
+      "transition_only_on_confirmation": true,
+      "trend_codes_valid": true,
+      "swing_codes_valid": true,
+      "classification_codes_valid": true,
+      "enriched_trend_matches_codes": true,
+      "enriched_swing_class_matches_codes": true,
+      "enriched_swing_type_matches_codes": true,
+      "enriched_leg_direction_matches": true,
+      "enriched_atr_matches": true,
+      "enriched_confirmed_count_matches": true,
+      "deterministic_batch_sha256": true,
+      "chunked_outputs_identical": true,
+      "tests_before_passed": true,
+      "tests_after_passed": true
+    },
+    "all_gates_pass": true,
+    "source_sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "source_sha256_expected": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "source_unchanged": true,
+    "enriched_sha256": "346a2a40e18c1989639e9d85d738cb37437a641c6be54081bc1ec057c9f7cbb8",
+    "swings_sha256": "bc8657a6d1f2e256d0d5b5bb326cf842eceadc3fa3d9d9e87b96c1bd6032c607",
+    "batch_result_sha256": "8a328aba0260f7591c732b5148941f59ea9efe05a63767d7a92e9f531d860bc7",
+    "deterministic_warm_hashes_match": true,
+    "atr": {
+      "bit_identical_to_reference": true,
+      "max_abs_diff": 0.0,
+      "nan_mismatches": 0,
+      "reference_seconds": 0.475009,
+      "warmup_nan_bars": 13
+    },
+    "chunked": {
+      "50000": {
+        "chunk_size": 50000,
+        "chunks": 35,
+        "seconds": 0.077109,
+        "structural_mismatches": {},
+        "atr_max_abs_diff": 0.0,
+        "atr_nan_mismatches": 0,
+        "sha256_matches_batch": true,
+        "identical": true
+      },
+      "5000": {
+        "chunk_size": 5000,
+        "chunks": 341,
+        "seconds": 0.063106,
+        "structural_mismatches": {},
+        "atr_max_abs_diff": 0.0,
+        "atr_nan_mismatches": 0,
+        "sha256_matches_batch": true,
+        "identical": true
+      }
+    },
+    "row_counts": {
+      "source": 1700699,
+      "enriched": 1700699,
+      "swings": 188743
+    },
+    "timestamps": {
+      "first": "2003-05-05T00:00:00+00:00",
+      "last": "2026-12-03T20:25:00+00:00",
+      "strictly_increasing": true,
+      "unique": true
+    },
+    "ohlcv_equal_by_column": {
+      "open": true,
+      "high": true,
+      "low": true,
+      "close": true,
+      "volume": true
+    },
+    "swing_checks": {
+      "confirmed_swings": 188743,
+      "highs": 94372,
+      "lows": 94371,
+      "first_confirmed_swing": 13,
+      "last_confirmed_swing": 1700692
+    },
+    "tests_before": {
+      "label": "before",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 2.388,
+      "stdout_tail": ".....................................................                    [100%]\n53 passed in 1.67s",
+      "stderr_tail": ""
+    },
+    "tests_after": {
+      "label": "after",
+      "passed": true,
+      "returncode": 0,
+      "seconds": 2.372,
+      "stdout_tail": ".....................................................                    [100%]\n53 passed in 1.66s",
+      "stderr_tail": ""
+    }
+  },
+  "statistics": {
+    "path": "BONZO\\data\\processed\\market_structure\\statistics.json",
+    "summary": {
+      "swings": 188743,
+      "hh": 45213,
+      "hl": 49384,
+      "lh": 48990,
+      "ll": 44810,
+      "eqh": 168,
+      "eql": 176,
+      "trend_changes": 95405
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

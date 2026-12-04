@@ -1,0 +1,43 @@
+{
+  "pipeline": "pivot_2l2r",
+  "instrument": "XAUUSD",
+  "timeframe": "M5",
+  "source_sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+  "pivot_structure_sha256": "f28a33762f4337b2a27127b8f85ff9f0fa742da019b93a2fbcadccc7fb265f1e",
+  "raw_pivots_sha256": "06c3f37f5955655b93e2ba526872a72a3d712b968dd3772e466c7e3790bb52ee",
+  "examples": [
+    {
+      "file": "pivot_last_500.html",
+      "reason": "last 500 candles",
+      "start_utc": "2026-12-02 01:50",
+      "end_utc": "2026-12-03 20:25",
+      "candles": 500,
+      "raw_pivots_confirmed_in_window": 128,
+      "accepted_structural_in_window": 96,
+      "size_bytes": 4946181,
+      "sha256": "f9ee2828be350aad08ba9aa7cae900266741e956f3c4b345964aadeebf5ebba3"
+    },
+    {
+      "file": "pivot_range_2024-10-08_to_2024-10-10.html",
+      "reason": "explicit 2024-10-08 08:00 -> 2024-10-10 20:00 UTC range",
+      "start_utc": "2024-10-08 08:00",
+      "end_utc": "2024-10-10 20:00",
+      "candles": 685,
+      "raw_pivots_confirmed_in_window": 183,
+      "accepted_structural_in_window": 145,
+      "size_bytes": 4995586,
+      "sha256": "3f047ee6d70e4e01461425b70ba323854a6c0bc4d11c6f5a8258f030a36108dd"
+    },
+    {
+      "file": "pivot_last_2000.html",
+      "reason": "last 2000 candles",
+      "start_utc": "2026-11-24 10:05",
+      "end_utc": "2026-12-03 20:25",
+      "candles": 2000,
+      "raw_pivots_confirmed_in_window": 538,
+      "accepted_structural_in_window": 437,
+      "size_bytes": 5308775,
+      "sha256": "586a26af50a16cc910c62005b5b584d30a8240faeefa4b2d2cd7664995201436"
+    }
+  ]
+}

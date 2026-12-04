@@ -1,0 +1,54 @@
+{
+  "name": "BONZO ATR-based market structure",
+  "package_version": "0.1.0",
+  "instrument": "XAUUSD",
+  "timeframe": "M5",
+  "price_side": "BID",
+  "atr": {
+    "period": 14,
+    "method": "Wilder",
+    "true_range": "max(high-low, |high-prev_close|, |low-prev_close|); tr[0]=high[0]-low[0]",
+    "seed": "arithmetic mean of the first 14 true ranges at index 13",
+    "warmup": "NaN before index 13; no filling"
+  },
+  "reversal": {
+    "multiplier": 1.5,
+    "threshold": "extreme +/- multiplier * ATR",
+    "confirmation": "close crossing the threshold",
+    "max_confirmations_per_bar": 1
+  },
+  "structure": {
+    "initial_leg": "up",
+    "new_extreme": "strict > for highs, strict < for lows",
+    "labels": {
+      "high": [
+        "HH",
+        "LH",
+        "EQH"
+      ],
+      "low": [
+        "HL",
+        "LL",
+        "EQL"
+      ],
+      "first_high_or_low": "unclassified (NONE)"
+    },
+    "trend": {
+      "BULLISH": "last high HH and last low HL",
+      "BEARISH": "last high LH and last low LL",
+      "TRANSITIONAL": "mixed or equal extremes",
+      "UNDETERMINED": "insufficient confirmed comparisons"
+    },
+    "timing": "labels and trend are published on the confirmation bar, never the extreme bar"
+  },
+  "execution": {
+    "selected_engine": "single-pass Numba kernel (ATR + swing state + labels + trend)",
+    "threads_per_series": 1,
+    "deterministic": true,
+    "chunk_validation_sizes": [
+      50000,
+      5000
+    ]
+  },
+  "parameters_modified_for_this_run": false
+}

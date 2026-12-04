@@ -1,0 +1,269 @@
+{
+  "status": "passed",
+  "created_at": "2026-12-04T01:21:03.082373+00:00",
+  "pipeline": "pivot_2l2r",
+  "source": {
+    "path": "xauusd_dataset\\processed\\xauusd_m5.parquet",
+    "sha256": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "sha256_expected": "9ff187b94fdece1ccd1648618f26c8885a0aa6dbb10c4266dc9ce54e04020f7d",
+    "unchanged": true,
+    "rows": 1700699,
+    "first_timestamp": "2003-05-05T00:00:00+00:00",
+    "last_timestamp": "2026-12-03T20:25:00+00:00",
+    "columns": [
+      "timestamp",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "size_mb": 40.919
+  },
+  "output": {
+    "pivot_structure_parquet": {
+      "path": "BONZO\\data\\processed\\market_structure\\pivot_2l2r\\pivot_structure.parquet",
+      "rows": 1700699,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "pivot_type",
+        "classification",
+        "swing_price",
+        "swing_extreme_time",
+        "swing_confirm_time",
+        "swing_extreme_index",
+        "confirm_index",
+        "bars_extreme_to_confirm",
+        "structural_sequence",
+        "trend",
+        "trend_transition",
+        "structural_published",
+        "confirmed_structural_count",
+        "raw_pivot_count",
+        "raw_pivot_high",
+        "raw_pivot_low",
+        "dual_pivot",
+        "invalid_ohlc",
+        "timestamp_gap_before",
+        "timestamp_gap_after",
+        "gap_after_minutes"
+      ],
+      "size_mb": 44.305,
+      "sha256": "f28a33762f4337b2a27127b8f85ff9f0fa742da019b93a2fbcadccc7fb265f1e"
+    },
+    "raw_pivots_parquet": {
+      "path": "BONZO\\data\\processed\\market_structure\\pivot_2l2r\\raw_pivots.parquet",
+      "rows": 459295,
+      "columns": [
+        "raw_id",
+        "pivot_type",
+        "pivot_index",
+        "pivot_time",
+        "pivot_price",
+        "pivot_open",
+        "pivot_high",
+        "pivot_low",
+        "pivot_close",
+        "pivot_volume",
+        "confirm_index",
+        "confirm_time",
+        "confirm_close",
+        "confirmation_delay_bars",
+        "confirmation_delay_minutes",
+        "dual_pivot",
+        "strict_conditions_satisfied",
+        "window_all_valid",
+        "accepted",
+        "structural_sequence",
+        "classification",
+        "trend",
+        "trend_transition",
+        "drop_reason"
+      ],
+      "size_mb": 17.241,
+      "sha256": "06c3f37f5955655b93e2ba526872a72a3d712b968dd3772e466c7e3790bb52ee"
+    }
+  },
+  "config": {
+    "name": "BONZO Fractal / Pivot (2L/2R) market structure",
+    "package_version": "0.1.0",
+    "pipeline": "pivot_2l2r",
+    "instrument": "XAUUSD",
+    "timeframe": "M5",
+    "price_side": "BID",
+    "input": {
+      "path": "xauusd_dataset\\processed\\xauusd_m5.parquet",
+      "required_columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "rows": 1700699,
+      "timestamp_semantics": "candle open timestamp, UTC"
+    },
+    "pivot": {
+      "left": 2,
+      "right": 2,
+      "equality_tolerance": 0.0,
+      "strict": true,
+      "method": "fractal_pivot",
+      "pivot_high": "high[i] > high[i-k] and high[i] > high[i+k] for every k in 1..left and 1..right",
+      "pivot_low": "low[i] < low[i-k] and low[i] < low[i+k] for every k in 1..left and 1..right",
+      "comparison": "strict",
+      "confirmation": "candle i+right fully completed",
+      "dual_pivot_policy": "raw pivot only; excluded from the alternating structural sequence",
+      "same_type_policy": "retain the most extreme candidate in a run of consecutive same-type pivots; keep the earlier candidate on an exact extreme tie"
+    },
+    "strict_comparisons": {
+      "pivot_high": "high[i] > high[i-k] for k in 1..left and high[i] > high[i+k] for k in 1..right",
+      "pivot_low": "low[i] < low[i-k] for k in 1..left and low[i] < low[i+k] for k in 1..right",
+      "equality_is_not_a_pivot": true,
+      "no_greater_or_equal_fallback": true
+    },
+    "confirmation": {
+      "rule": "candle i+right must be complete before the pivot is emitted",
+      "available_at": "close of candle i+right",
+      "confirmation_delay_bars": 2,
+      "nominal_minutes": 10,
+      "note": "wall-clock delay can exceed the nominal value across timestamp gaps",
+      "never_emitted_before_confirmation": true
+    },
+    "classification": {
+      "reference": "previous accepted structural pivot of the same type only",
+      "high_labels": [
+        "HH",
+        "LH",
+        "EQH"
+      ],
+      "low_labels": [
+        "HL",
+        "LL",
+        "EQL"
+      ],
+      "first_high": "unclassified",
+      "first_low": "unclassified",
+      "equality_tolerance": 0.0,
+      "equality_tolerance_units": "price",
+      "comparison": "price > previous + tolerance => HH/HL; price < previous - tolerance => LH/LL; otherwise EQH/EQL"
+    },
+    "structural_sequence": {
+      "alternating": true,
+      "same_type_policy": "buffer consecutive same-type raw pivots, then retain the most extreme before an opposite pivot",
+      "high_tie": "earliest pivot index wins",
+      "low_tie": "earliest pivot index wins",
+      "dropped_same_type": "retained in raw_pivots.parquet with drop_reason",
+      "sequence_number": "1-based on accepted structural points only",
+      "publication": "accepted point is attached to its own confirmation candle (i+right)"
+    },
+    "dual_pivot": {
+      "definition": "a candle whose high and low are both strict pivots in the same window",
+      "policy": "retained in raw_pivots.parquet, excluded from the alternating structural sequence, flagged as dual_pivot and drop_reason=dual_pivot_ambiguous",
+      "reason": "M5 OHLC cannot reveal whether the high or low formed first inside the candle"
+    },
+    "trend": {
+      "labels": [
+        "BULLISH",
+        "BEARISH",
+        "TRANSITIONAL",
+        "UNDETERMINED"
+      ],
+      "rule": "HH+HL => BULLISH; LH+LL => BEARISH; both sides classified otherwise => TRANSITIONAL; missing a class => UNDETERMINED",
+      "transition_flag": "true when an established trend changes; the initial UNDETERMINED -> classified change is not flagged",
+      "publication": "value stored on the confirmation candle and carried forward"
+    },
+    "timestamp_gaps": {
+      "policy": "no resampling, no filling, no synthetic candles",
+      "annotation": "gaps.csv is used only to mark candle flags",
+      "note": "pivots may span a gap; confirmation is bar-based, not wall-clock based"
+    },
+    "determinism": {
+      "stable_sort_keys": [
+        "confirm_index",
+        "pivot_index",
+        "pivot_type"
+      ],
+      "tie_break": "earliest pivot index and lowest raw_id",
+      "randomness": false
+    }
+  },
+  "schema": {
+    "pivot_structure": {
+      "timestamp": "datetime64[ms, UTC]",
+      "open": "float64",
+      "high": "float64",
+      "low": "float64",
+      "close": "float64",
+      "volume": "float64",
+      "pivot_type": "str",
+      "classification": "str",
+      "swing_price": "float64",
+      "swing_extreme_time": "datetime64[ms, UTC]",
+      "swing_confirm_time": "datetime64[ms, UTC]",
+      "swing_extreme_index": "int64",
+      "confirm_index": "int64",
+      "bars_extreme_to_confirm": "int64",
+      "structural_sequence": "int64",
+      "trend": "str",
+      "trend_transition": "bool",
+      "structural_published": "bool",
+      "confirmed_structural_count": "int32",
+      "raw_pivot_count": "int32",
+      "raw_pivot_high": "bool",
+      "raw_pivot_low": "bool",
+      "dual_pivot": "bool",
+      "invalid_ohlc": "bool",
+      "timestamp_gap_before": "bool",
+      "timestamp_gap_after": "bool",
+      "gap_after_minutes": "float64"
+    },
+    "raw_pivots": {
+      "raw_id": "int64",
+      "pivot_type": "str",
+      "pivot_index": "int64",
+      "pivot_time": "datetime64[ms, UTC]",
+      "pivot_price": "float64",
+      "pivot_open": "float64",
+      "pivot_high": "float64",
+      "pivot_low": "float64",
+      "pivot_close": "float64",
+      "pivot_volume": "float64",
+      "confirm_index": "int64",
+      "confirm_time": "datetime64[ms, UTC]",
+      "confirm_close": "float64",
+      "confirmation_delay_bars": "int64",
+      "confirmation_delay_minutes": "float64",
+      "dual_pivot": "bool",
+      "strict_conditions_satisfied": "bool",
+      "window_all_valid": "bool",
+      "accepted": "bool",
+      "structural_sequence": "Int64",
+      "classification": "str",
+      "trend": "str",
+      "trend_transition": "bool",
+      "drop_reason": "str"
+    }
+  },
+  "counts": {
+    "rows": 1700699,
+    "raw_pivots": 459295,
+    "accepted_structural": 355566,
+    "dual_pivot_events": 8612,
+    "invalid_ohlc_candles": 0
+  },
+  "notes": [
+    "The ATR market-structure pipeline and its artefacts were not read, modified or overwritten.",
+    "The source OHLCV dataset is opened read-only and its checksum is verified before and after processing.",
+    "Pivot confirmation is bar-based; wall-clock delay can exceed right*5 minutes across timestamp gaps.",
+    "A dual-pivot candle is recorded in raw_pivots but excluded from the alternating structural sequence.",
+    "Same-type candidates superseded before an opposite pivot remain in raw_pivots with a drop reason.",
+    "Correct pivot structure does not establish profitability or a trading edge."
+  ]
+}

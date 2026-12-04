@@ -1,0 +1,324 @@
+{
+  "generated_at": "2026-12-03T23:32:38.918391+00:00",
+  "dataset": {
+    "enriched": "C:\\Users\\LordSK\\Desktop\\AI Trading\\dukas\\BONZO\\data\\processed\\market_structure\\xauusd_m5_market_structure.parquet",
+    "swings": "C:\\Users\\LordSK\\Desktop\\AI Trading\\dukas\\BONZO\\data\\processed\\market_structure\\swings.parquet",
+    "rows": 1700699,
+    "available_start": "2003-05-05T00:00:00+00:00",
+    "available_end": "2026-12-03T20:25:00+00:00",
+    "enriched_sha256": "346a2a40e18c1989639e9d85d738cb37437a641c6be54081bc1ec057c9f7cbb8",
+    "swings_sha256": "bc8657a6d1f2e256d0d5b5bb326cf842eceadc3fa3d9d9e87b96c1bd6032c607"
+  },
+  "window_bars": 500,
+  "examples": [
+    {
+      "id": "01_strong_bullish",
+      "title": "01 Strong Bullish",
+      "reason": "Longest contiguous BULLISH run in the dataset: 441 bars (2005-12-30 16:50:00+00:00 to 2006-01-03 07:50:00+00:00 UTC).",
+      "center_index": 173564,
+      "start": "2005-12-30T14:20:00+00:00",
+      "end": "2006-01-03T10:15:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 11,
+      "swing_classes": {
+        "HH": 4,
+        "HL": 5,
+        "LH": 1,
+        "LL": 1
+      },
+      "trend_bars": {
+        "BULLISH": 441,
+        "TRANSITIONAL": 43,
+        "BEARISH": 16,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.7270079610856814,
+      "gaps_in_window": 36,
+      "flagged_candles": 1,
+      "abnormal_candles": 0,
+      "html": "01_strong_bullish.html",
+      "sha256": "868bad8f7cd868f15f206b36def2895b1615e4bc176d75ae85d9d46cfc30537a"
+    },
+    {
+      "id": "02_strong_bearish",
+      "title": "02 Strong Bearish",
+      "reason": "Longest contiguous BEARISH run in the dataset: 397 bars (2005-08-07 21:00:00+00:00 to 2005-08-09 06:15:00+00:00 UTC).",
+      "center_index": 143281,
+      "start": "2005-08-05T17:40:00+00:00",
+      "end": "2005-08-09T10:30:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 11,
+      "swing_classes": {
+        "HH": 1,
+        "HL": 1,
+        "LH": 5,
+        "LL": 4
+      },
+      "trend_bars": {
+        "BEARISH": 397,
+        "TRANSITIONAL": 84,
+        "BULLISH": 19,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.8633488039322816,
+      "gaps_in_window": 4,
+      "flagged_candles": 0,
+      "abnormal_candles": 0,
+      "html": "02_strong_bearish.html",
+      "sha256": "ce5175dda966c3b9084ec0dc5b304fa95877f7659e53d5ba96441847bb6356cc"
+    },
+    {
+      "id": "03_sideways_consolidation",
+      "title": "03 Sideways Consolidation",
+      "reason": "Longest contiguous TRANSITIONAL run in the dataset: 227 bars (2005-08-31 12:35:00+00:00 to 2005-09-01 07:35:00+00:00 UTC).",
+      "center_index": 148298,
+      "start": "2005-08-31T01:10:00+00:00",
+      "end": "2005-09-01T19:20:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 8,
+      "swing_classes": {
+        "HH": 4,
+        "HL": 3,
+        "LL": 1
+      },
+      "trend_bars": {
+        "TRANSITIONAL": 282,
+        "BULLISH": 218,
+        "BEARISH": 0,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.914359459915225,
+      "gaps_in_window": 3,
+      "flagged_candles": 1,
+      "abnormal_candles": 0,
+      "html": "03_sideways_consolidation.html",
+      "sha256": "5dfdd5e400cb0528a2bc41818da1af67813998d515c6a4ebd6d6897f67cd2f1a"
+    },
+    {
+      "id": "04_sharp_reversal",
+      "title": "Sharp Reversal",
+      "reason": "Largest 4-hour close displacement around a published trend change (TRANSITIONAL \u2192 BULLISH): -58.38 USD, 39.55\u00d7 the 100-bar median ATR.",
+      "center_index": 1322792,
+      "start": "2021-08-05T23:10:00+00:00",
+      "end": "2021-08-09T17:45:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 51,
+      "swing_classes": {
+        "HH": 9,
+        "HL": 11,
+        "LH": 16,
+        "LL": 15
+      },
+      "trend_bars": {
+        "BEARISH": 202,
+        "TRANSITIONAL": 152,
+        "BULLISH": 146,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 1.7234887458541415,
+      "gaps_in_window": 1,
+      "flagged_candles": 15,
+      "abnormal_candles": 3,
+      "html": "04_sharp_reversal.html",
+      "sha256": "a095f40a8702bac0bf9824fda39935739388e64d6ab30eee05ad925bccbee256"
+    },
+    {
+      "id": "05_high_volatility",
+      "title": "High Volatility",
+      "reason": "Highest 100-bar mean ATR/close: 0.804%.",
+      "center_index": 1640843,
+      "start": "2026-01-30T05:20:00+00:00",
+      "end": "2026-02-03T01:00:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 66,
+      "swing_classes": {
+        "HH": 12,
+        "HL": 12,
+        "LH": 21,
+        "LL": 21
+      },
+      "trend_bars": {
+        "BEARISH": 260,
+        "TRANSITIONAL": 137,
+        "BULLISH": 103,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 29.714386940138414,
+      "gaps_in_window": 2,
+      "flagged_candles": 195,
+      "abnormal_candles": 55,
+      "html": "05_high_volatility.html",
+      "sha256": "0e1eba94699d5a7472eaf6a74e3fb0fc7a22d3a73283c1f31db7819f6f897bd3"
+    },
+    {
+      "id": "06_low_volatility",
+      "title": "Low Volatility",
+      "reason": "Quietest complete Tuesday-Thursday session after 2010: median ATR/close 0.0266% on 2023-09-19 (276 bars).",
+      "center_index": 1473065,
+      "start": "2023-09-18T14:10:00+00:00",
+      "end": "2023-09-20T09:45:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 63,
+      "swing_classes": {
+        "EQH": 1,
+        "HH": 14,
+        "HL": 15,
+        "LH": 16,
+        "LL": 17
+      },
+      "trend_bars": {
+        "BEARISH": 189,
+        "TRANSITIONAL": 172,
+        "BULLISH": 139,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.5225672910065624,
+      "gaps_in_window": 2,
+      "flagged_candles": 0,
+      "abnormal_candles": 0,
+      "html": "06_low_volatility.html",
+      "sha256": "e38131d8e85cfa50c3d28b918998de857984ffb5fad9fe77e015a144ff483677"
+    },
+    {
+      "id": "07_historical_gap",
+      "title": "Historical Gap",
+      "reason": "Largest timestamp gap: 76.5 hours (weekend), from 2015-12-24 18:30 to 2015-12-27 23:00 UTC.",
+      "center_index": 925194,
+      "start": "2015-12-24T06:05:00+00:00",
+      "end": "2015-12-29T05:05:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 62,
+      "swing_classes": {
+        "HH": 15,
+        "HL": 15,
+        "LH": 16,
+        "LL": 16
+      },
+      "trend_bars": {
+        "BULLISH": 202,
+        "BEARISH": 153,
+        "TRANSITIONAL": 145,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.4811343309308636,
+      "gaps_in_window": 2,
+      "flagged_candles": 0,
+      "abnormal_candles": 0,
+      "html": "07_historical_gap.html",
+      "sha256": "0f0c68ce9d25ba091308776a99c7f5ae4108e30b1dcef91cedc70dcbc9a3ec06"
+    },
+    {
+      "id": "08_abnormal_candle",
+      "title": "Abnormal Candle",
+      "reason": "Largest range/close in the validation table: 5.50% at 2015-07-20T01:25:00+00:00.",
+      "center_index": 893839,
+      "start": "2015-07-17T03:35:00+00:00",
+      "end": "2015-07-20T23:10:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 63,
+      "swing_classes": {
+        "EQL": 1,
+        "HH": 10,
+        "HL": 16,
+        "LH": 21,
+        "LL": 15
+      },
+      "trend_bars": {
+        "TRANSITIONAL": 243,
+        "BEARISH": 164,
+        "BULLISH": 93,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.9353621606687068,
+      "gaps_in_window": 2,
+      "flagged_candles": 6,
+      "abnormal_candles": 2,
+      "html": "08_abnormal_candle.html",
+      "sha256": "fb0e13579f15363a30f273f83e3055ddb6111f31aaf536c94ea6dc3c07a0b7be"
+    },
+    {
+      "id": "09_random_2011",
+      "title": "Random Window 2011",
+      "reason": "Deterministically random window from 2011 (seed 20261203, draw 1).",
+      "center_index": 634719,
+      "start": "2011-12-16T17:40:00+00:00",
+      "end": "2011-12-20T10:55:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 71,
+      "swing_classes": {
+        "HH": 20,
+        "HL": 22,
+        "LH": 16,
+        "LL": 13
+      },
+      "trend_bars": {
+        "BULLISH": 208,
+        "BEARISH": 148,
+        "TRANSITIONAL": 144,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 1.431307179813511,
+      "gaps_in_window": 9,
+      "flagged_candles": 2,
+      "abnormal_candles": 0,
+      "html": "09_random_2011.html",
+      "sha256": "2975d581a6170b47ae0135227a2038fb2cad4eeb1398fb86d4b7c59bba28f79d"
+    },
+    {
+      "id": "10_random_2018",
+      "title": "Random Window 2018",
+      "reason": "Deterministically random window from 2018 (seed 20261203, draw 2).",
+      "center_index": 1126856,
+      "start": "2018-10-30T07:00:00+00:00",
+      "end": "2018-11-01T02:35:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 63,
+      "swing_classes": {
+        "HH": 12,
+        "HL": 16,
+        "LH": 20,
+        "LL": 15
+      },
+      "trend_bars": {
+        "TRANSITIONAL": 208,
+        "BEARISH": 199,
+        "BULLISH": 93,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 0.617126810169439,
+      "gaps_in_window": 2,
+      "flagged_candles": 0,
+      "abnormal_candles": 0,
+      "html": "10_random_2018.html",
+      "sha256": "0c7e606d82c64049257531830879e5f0b7d2d410167007866b33b8959dc7e353"
+    },
+    {
+      "id": "11_random_2024",
+      "title": "Random Window 2024",
+      "reason": "Deterministically random window from 2024 (seed 20261203, draw 3).",
+      "center_index": 1548240,
+      "start": "2024-10-08T23:55:00+00:00",
+      "end": "2024-10-10T19:30:00+00:00",
+      "candles": 500,
+      "confirmed_swings": 75,
+      "swing_classes": {
+        "HH": 21,
+        "HL": 20,
+        "LH": 16,
+        "LL": 18
+      },
+      "trend_bars": {
+        "BULLISH": 221,
+        "TRANSITIONAL": 144,
+        "BEARISH": 135,
+        "UNDETERMINED": 0
+      },
+      "atr_median_usd": 1.5184882442006682,
+      "gaps_in_window": 2,
+      "flagged_candles": 0,
+      "abnormal_candles": 0,
+      "html": "11_random_2024.html",
+      "sha256": "d5ec6edc227ae5a00dc8fd5bbb73cb55008f7552949591cba938c21babbe2ef2"
+    }
+  ]
+}
