@@ -1,1 +1,2 @@
 xauusd_dataset/processed/xauusd_m5.sqlite filter=lfs diff=lfs merge=lfs -text
+BONZO/training/experiments/bonzo_structural_leg_prediction_20261204T211843Z_42/models/random_forest.joblib filter=lfs diff=lfs merge=lfs -text

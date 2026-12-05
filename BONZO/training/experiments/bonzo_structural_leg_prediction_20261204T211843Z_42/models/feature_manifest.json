@@ -1,0 +1,436 @@
+{
+  "features": [
+    {
+      "name": "return_1",
+      "family": "price",
+      "description": "Close-to-close simple return over one candle.",
+      "causal_basis": "Past and current OHLC only."
+    },
+    {
+      "name": "log_return_1",
+      "family": "price",
+      "description": "Close-to-close log return over one candle.",
+      "causal_basis": "Past and current OHLC only."
+    },
+    {
+      "name": "body_ratio",
+      "family": "price",
+      "description": "Candle body divided by candle range.",
+      "causal_basis": "Current candle OHLC."
+    },
+    {
+      "name": "range_ratio",
+      "family": "price",
+      "description": "Candle range divided by close.",
+      "causal_basis": "Current candle OHLC."
+    },
+    {
+      "name": "close_location",
+      "family": "price",
+      "description": "(Close - low) / range.",
+      "causal_basis": "Current candle OHLC."
+    },
+    {
+      "name": "direction",
+      "family": "price",
+      "description": "Sign of the candle body.",
+      "causal_basis": "Current candle OHLC."
+    },
+    {
+      "name": "rolling_volatility_12",
+      "family": "price",
+      "description": "Population standard deviation of one-candle log returns over 12 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "rolling_volatility_48",
+      "family": "price",
+      "description": "Population standard deviation of one-candle log returns over 48 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "rolling_volatility_288",
+      "family": "price",
+      "description": "Population standard deviation of one-candle log returns over 288 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "momentum_6",
+      "family": "price",
+      "description": "Simple return over 6 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "momentum_24",
+      "family": "price",
+      "description": "Simple return over 24 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "momentum_72",
+      "family": "price",
+      "description": "Simple return over 72 candles.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "close_zscore_6",
+      "family": "price",
+      "description": "Close minus its 6-candle mean, divided by its 6-candle standard deviation.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "close_zscore_24",
+      "family": "price",
+      "description": "Close minus its 24-candle mean, divided by its 24-candle standard deviation.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "close_zscore_72",
+      "family": "price",
+      "description": "Close minus its 72-candle mean, divided by its 72-candle standard deviation.",
+      "causal_basis": "Rolling window ending at the current candle."
+    },
+    {
+      "name": "up_streak",
+      "family": "price",
+      "description": "Consecutive bullish candles ending here.",
+      "causal_basis": "Past and current candles."
+    },
+    {
+      "name": "down_streak",
+      "family": "price",
+      "description": "Consecutive bearish candles ending here.",
+      "causal_basis": "Past and current candles."
+    },
+    {
+      "name": "signed_streak",
+      "family": "price",
+      "description": "Up streak minus down streak.",
+      "causal_basis": "Past and current candles."
+    },
+    {
+      "name": "trend_persistence_24",
+      "family": "price",
+      "description": "Mean candle direction over 24 candles.",
+      "causal_basis": "Rolling window ending here."
+    },
+    {
+      "name": "volume_ratio_24",
+      "family": "price",
+      "description": "Volume divided by its trailing 24-candle mean.",
+      "causal_basis": "Rolling window ending here."
+    },
+    {
+      "name": "atr_ratio",
+      "family": "atr",
+      "description": "ATR divided by close.",
+      "causal_basis": "ATR at or before the current candle."
+    },
+    {
+      "name": "atr_range",
+      "family": "atr",
+      "description": "Candle range divided by ATR.",
+      "causal_basis": "Current candle and ATR."
+    },
+    {
+      "name": "atr_body",
+      "family": "atr",
+      "description": "Absolute body divided by ATR.",
+      "causal_basis": "Current candle and ATR."
+    },
+    {
+      "name": "atr_upper_wick",
+      "family": "atr",
+      "description": "Upper wick divided by ATR.",
+      "causal_basis": "Current candle and ATR."
+    },
+    {
+      "name": "atr_lower_wick",
+      "family": "atr",
+      "description": "Lower wick divided by ATR.",
+      "causal_basis": "Current candle and ATR."
+    },
+    {
+      "name": "atr_change_12",
+      "family": "atr",
+      "description": "ATR percentage change over 12 candles.",
+      "causal_basis": "Trailing ATR window."
+    },
+    {
+      "name": "atr_change_48",
+      "family": "atr",
+      "description": "ATR percentage change over 48 candles.",
+      "causal_basis": "Trailing ATR window."
+    },
+    {
+      "name": "atr_regime_288",
+      "family": "atr",
+      "description": "ATR divided by its trailing 288-candle mean, minus one.",
+      "causal_basis": "Trailing ATR window."
+    },
+    {
+      "name": "range_expansion_12",
+      "family": "atr",
+      "description": "Range divided by its 12-candle mean.",
+      "causal_basis": "Trailing range window."
+    },
+    {
+      "name": "range_expansion_48",
+      "family": "atr",
+      "description": "Range divided by its 48-candle mean.",
+      "causal_basis": "Trailing range window."
+    },
+    {
+      "name": "atr_structure_trend",
+      "family": "atr_structure",
+      "description": "Latest published ATR structural trend encoded BULLISH=1, BEARISH=-1, TRANSITIONAL=0.",
+      "causal_basis": "ATR swing artefact published on its confirmation bar."
+    },
+    {
+      "name": "atr_bars_since_swing",
+      "family": "atr_structure",
+      "description": "Completed candles since the latest ATR swing confirmation.",
+      "causal_basis": "ATR swing confirmation bar."
+    },
+    {
+      "name": "atr_structure_dist_high_atr",
+      "family": "atr_structure",
+      "description": "(Latest ATR swing high - close) / ATR.",
+      "causal_basis": "ATR swing high published on its confirmation bar."
+    },
+    {
+      "name": "atr_structure_dist_low_atr",
+      "family": "atr_structure",
+      "description": "(Close - latest ATR swing low) / ATR.",
+      "causal_basis": "ATR swing low published on its confirmation bar."
+    },
+    {
+      "name": "hour_sin",
+      "family": "session",
+      "description": "Sine encoding of UTC hour.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "hour_cos",
+      "family": "session",
+      "description": "Cosine encoding of UTC hour.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "minute_of_day_sin",
+      "family": "session",
+      "description": "Sine encoding of UTC minute of day.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "minute_of_day_cos",
+      "family": "session",
+      "description": "Cosine encoding of UTC minute of day.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "day_of_week_sin",
+      "family": "session",
+      "description": "Sine encoding of UTC weekday.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "day_of_week_cos",
+      "family": "session",
+      "description": "Cosine encoding of UTC weekday.",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "session_asia",
+      "family": "session",
+      "description": "1 when the UTC hour is in [00:00, 07:00).",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "session_london",
+      "family": "session",
+      "description": "1 when the UTC hour is in [07:00, 12:00).",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "session_overlap",
+      "family": "session",
+      "description": "1 when the UTC hour is in [12:00, 16:00).",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "session_new_york",
+      "family": "session",
+      "description": "1 when the UTC hour is in [16:00, 21:00).",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "session_off_hours",
+      "family": "session",
+      "description": "1 when the UTC hour is in [21:00, 24:00).",
+      "causal_basis": "Current timestamp."
+    },
+    {
+      "name": "gap_before_flag",
+      "family": "quality",
+      "description": "1 when the previous source candle is separated by a timestamp gap.",
+      "causal_basis": "Current and previous timestamps only."
+    },
+    {
+      "name": "causal_last_pivot_type_code",
+      "family": "structure",
+      "description": "Latest confirmed pivot type: HIGH=+1, LOW=-1.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_last_pivot_class_code",
+      "family": "structure",
+      "description": "Latest confirmed pivot class: HH=2, HL=1, LH=-1, LL=-2, EQ=0.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_last_high_class_code",
+      "family": "structure",
+      "description": "Latest confirmed high class encoded HH=2, LH=-1, EQH=0.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_last_low_class_code",
+      "family": "structure",
+      "description": "Latest confirmed low class encoded HL=1, LL=-2, EQL=0.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_prev_pivot_type_code",
+      "family": "structure",
+      "description": "Pivot type before the latest confirmed pivot.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_prev_pivot_class_code",
+      "family": "structure",
+      "description": "Class of the pivot before the latest confirmed pivot.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_expected_code",
+      "family": "structure",
+      "description": "Expected destination class implied by the latest confirmed pivot.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_structure_available",
+      "family": "structure",
+      "description": "1 after the first non-dual pivot has confirmed.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_same_type_as_prev",
+      "family": "structure",
+      "description": "1 when the last two confirmed pivots have the same type.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_run_length",
+      "family": "structure",
+      "description": "Length of the current same-type confirmation run.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_run_is_high",
+      "family": "structure",
+      "description": "1 when the current confirmation run is a high run.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_run_extreme_vs_prev_atr",
+      "family": "structure",
+      "description": "How much more extreme the current run is than the previous same-type pivot, in ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_leg_age",
+      "family": "structure",
+      "description": "Completed candles since the latest confirmed pivot.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_leg_age_vs_past_interval",
+      "family": "structure",
+      "description": "Leg age divided by the median past interval between pivot confirmations.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_bars_since_last_high",
+      "family": "structure",
+      "description": "Completed candles since the latest confirmed high.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_bars_since_last_low",
+      "family": "structure",
+      "description": "Completed candles since the latest confirmed low.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_leg_direction",
+      "family": "structure",
+      "description": "Expected leg direction: +1 after a low (expect high), -1 after a high (expect low).",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_progress_atr",
+      "family": "structure",
+      "description": "Price displacement since the leg origin in the expected direction, in ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_progress_fraction",
+      "family": "structure",
+      "description": "Expected-direction excursion divided by total excursion since the origin.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_excursion_up_atr",
+      "family": "structure",
+      "description": "Maximum favourable upward excursion since the origin, in ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_excursion_down_atr",
+      "family": "structure",
+      "description": "Maximum adverse downward excursion since the origin, in ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_dist_high_atr",
+      "family": "structure",
+      "description": "(Latest confirmed high - close) / ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_dist_low_atr",
+      "family": "structure",
+      "description": "(Close - latest confirmed low) / ATR.",
+      "causal_basis": "Recorded on the confirmation bar of a raw non-dual pivot and forward-filled; never published retroactively."
+    },
+    {
+      "name": "causal_momentum_alignment_6",
+      "family": "structure",
+      "description": "Expected leg direction times momentum_6.",
+      "causal_basis": "Product of two causal inputs; no future information."
+    },
+    {
+      "name": "causal_momentum_alignment_24",
+      "family": "structure",
+      "description": "Expected leg direction times momentum_24.",
+      "causal_basis": "Product of two causal inputs; no future information."
+    },
+    {
+      "name": "causal_momentum_alignment_72",
+      "family": "structure",
+      "description": "Expected leg direction times momentum_72.",
+      "causal_basis": "Product of two causal inputs; no future information."
+    }
+  ]
+}

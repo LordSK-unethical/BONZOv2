@@ -265,11 +265,17 @@ def chronological_windows(
         )
     summary: dict[str, Any] = {}
     for metric in ("accuracy", "macro_f1", "roc_auc", "log_loss", "brier_score"):
-        values = [
-            row[metric]
-            for row in rows.values()
-            if row.get(metric) is not None and np.isfinite(row[metric])
-        ]
+        values = []
+        for row in rows.values():
+            v = row.get(metric)
+            if v is None:
+                continue
+            try:
+                fv = float(v)
+            except Exception:
+                continue
+            if np.isfinite(fv):
+                values.append(fv)
         summary[metric] = {
             "mean": float(np.mean(values)) if values else None,
             "std": float(np.std(values)) if values else None,

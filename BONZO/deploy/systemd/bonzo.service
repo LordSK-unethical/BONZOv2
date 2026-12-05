@@ -1,0 +1,63 @@
+# BONZO Level 1 — the trading bot (spec §6, §9).
+#
+# Starts only after the MT5 terminal unit is up.  ExecStartPre runs the full
+# startup validation (`validate`, which never places an order); if any critical
+# check fails the unit does NOT start and trading stays disabled (fail closed).
+#
+# IMPORTANT — this deployment-validation phase runs with trading disabled:
+#   `trading_enabled=false` in the config means `run` performs the full
+#   pipeline and logs every cycle but submits no orders.  Do not flip it on
+#   until Gates B–D have passed (see the deployment guide).
+#
+# Install:
+#   sudo install -m 644 BONZO/deploy/systemd/bonzo.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now bonzo.service
+#
+# Credentials are NOT placed in the unit environment; the bot reads them from
+# --env-file (mode 0600) so they never appear in `systemctl show` or /proc.
+
+[Unit]
+Description=BONZO Level 1 XAUUSD M5 bot (deployment-validation phase)
+Documentation=file:///opt/bonzo/BONZO/docs/bonzo_level1_ec2_deployment.md
+After=network-online.target bonzo-mt5.service
+Wants=network-online.target
+Requires=bonzo-mt5.service
+
+[Service]
+Type=simple
+User=bonzo
+Group=bonzo
+WorkingDirectory=/opt/bonzo
+EnvironmentFile=/etc/bonzo/deploy.env
+Environment=HOME=/home/bonzo
+# The Python bridge must find the same Wine prefix the terminal runs in.
+Environment=WINEPREFIX=/home/bonzo/.wine-mt5
+StateDirectory=bonzo
+StateDirectoryMode=0750
+RuntimeDirectory=bonzo
+RuntimeDirectoryMode=0750
+LogsDirectory=bonzo
+LogsDirectoryMode=0750
+
+# Wait for the terminal launcher, then prove the whole stack before the loop.
+ExecStartPre=/opt/bonzo/BONZO/deploy/bonzo-ops.sh wait-ready 180
+ExecStartPre=$BONZO_PY -m bonzo validate --config $BONZO_CONFIG --env-file $BONZO_ENV_FILE --state-dir $BONZO_STATE_DIR
+ExecStart=$BONZO_PY -m bonzo run --config $BONZO_CONFIG --env-file $BONZO_ENV_FILE --state-dir $BONZO_STATE_DIR
+
+# A restart never implies permission to trade: ExecStartPre re-validates, and
+# the engine's own safeguards (demo-only, trading_enabled) still apply.
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=30
+StartLimitIntervalSec=300
+StartLimitBurst=5
+KillMode=control-group
+StandardOutput=append:/var/log/bonzo/bonzo.out.log
+StandardError=append:/var/log/bonzo/bonzo.err.log
+
+# Modest hardening; Wine-related units keep ProtectHome off.
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

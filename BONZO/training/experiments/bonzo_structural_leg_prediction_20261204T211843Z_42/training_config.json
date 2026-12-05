@@ -1,0 +1,65 @@
+{
+  "experiment_name": "bonzo_structural_leg_prediction",
+  "random_state": 42,
+  "labels": {
+    "pivot_left": 2,
+    "pivot_right": 2,
+    "equality_tolerance": 0.0,
+    "include_unresolved_final_leg": true,
+    "expected_bar_minutes": 5.0
+  },
+  "features": {
+    "rolling_windows": [
+      6,
+      24,
+      72
+    ],
+    "volatility_windows": [
+      12,
+      48,
+      288
+    ],
+    "range_windows": [
+      12,
+      48,
+      288
+    ],
+    "momentum_windows": [
+      6,
+      24,
+      72
+    ],
+    "structure_windows": [
+      24
+    ],
+    "atr_column": "atr_14",
+    "include_atr_structure": true,
+    "include_session": true,
+    "include_streaks": true
+  },
+  "split": {
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "embargo_bars": 24,
+    "purge_bars": null
+  },
+  "model": {
+    "random_state": 42,
+    "random_forest": {
+      "n_estimators": 300,
+      "max_depth": 20,
+      "min_samples_split": 100,
+      "min_samples_leaf": 50,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "max_samples": 0.7,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "criterion": "gini"
+    },
+    "calibration_bins": 10,
+    "permutation_sample_size": 0,
+    "permutation_repeats": 1
+  }
+}

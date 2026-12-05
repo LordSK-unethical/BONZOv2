@@ -1,0 +1,32 @@
+{
+  "classes": [
+    "HL_TO_HH",
+    "HH_TO_HL",
+    "LH_TO_LL",
+    "LL_TO_LH"
+  ],
+  "label_by_origin": {
+    "HL": "HL_TO_HH",
+    "HH": "HH_TO_HL",
+    "LH": "LH_TO_LL",
+    "LL": "LL_TO_LH"
+  },
+  "origin_by_label": {
+    "HL_TO_HH": "HL",
+    "HH_TO_HL": "HH",
+    "LH_TO_LL": "LH",
+    "LL_TO_LH": "LL"
+  },
+  "expected_destination": {
+    "HL": "HH",
+    "HH": "HL",
+    "LH": "LL",
+    "LL": "LH"
+  },
+  "outcomes": [
+    "COMPLETED",
+    "INVALIDATED",
+    "UNRESOLVED"
+  ],
+  "note": "The four classes are the expected destination implied by the leg origin. Leg completion/invalidation is audit metadata, not a class."
+}

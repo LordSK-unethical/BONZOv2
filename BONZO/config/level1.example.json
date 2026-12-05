@@ -1,0 +1,30 @@
+{
+  "model": {
+    "experiment_dir": "BONZO/training/experiments/bonzo_structural_leg_prediction_20261204T211843Z_42"
+  },
+  "mt5": {
+    "symbol": "XAUUSD",
+    "timeframe": "M5",
+    "window_bars": 800,
+    "warmup_bars": 5000,
+    "magic": 20261205,
+    "lot": 0.01,
+    "max_spread_points": 60.0,
+    "deviation_points": 20,
+    "max_open_positions": 1,
+    "trading_enabled": false,
+    "demo_only": true,
+    "allow_counter_trend": true,
+    "aoi_price_reference": "completed_close",
+    "poll_seconds": 5.0,
+    "reconnect_seconds": 15.0,
+    "max_reconnect_attempts": 0
+  },
+  "logging": {
+    "level": "INFO",
+    "log_dir": "BONZO/logs/level1",
+    "jsonl_name": "bonzo_level1.jsonl",
+    "console": true,
+    "status_history": 5
+  }
+}

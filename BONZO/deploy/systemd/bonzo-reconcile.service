@@ -1,0 +1,24 @@
+# BONZO Level 1 — periodic terminal/log reconciliation (spec §8).
+#
+# Compares BONZO's persisted execution records against the actual MT5 terminal
+# (positions + deal history) and, on any discrepancy, halts new submissions by
+# setting the durable halt flag in the execution state store.  Run by
+# bonzo-reconcile.timer; can also be triggered by hand after any execution.
+#
+# Exit codes: 0 = consistent, 4 = discrepancy/halt (systemd marks the run failed
+# so the operator sees it), 1 = could not reach the terminal.
+
+[Unit]
+Description=BONZO — reconcile execution records against the MT5 terminal
+Documentation=file:///opt/bonzo/BONZO/docs/bonzo_level1_recovery_guide.md
+After=bonzo-mt5.service
+Requires=bonzo-mt5.service
+
+[Service]
+Type=oneshot
+User=bonzo
+WorkingDirectory=/opt/bonzo
+EnvironmentFile=/etc/bonzo/deploy.env
+Environment=HOME=/home/bonzo
+Environment=WINEPREFIX=/home/bonzo/.wine-mt5
+ExecStart=$BONZO_PY -m bonzo reconcile --config $BONZO_CONFIG --env-file $BONZO_ENV_FILE --state-dir $BONZO_STATE_DIR

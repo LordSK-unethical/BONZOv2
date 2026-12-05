@@ -1,0 +1,40 @@
+# BONZO Level 1 — headless MetaTrader 5 terminal (spec §3, §9).
+#
+# Runs the MT5 terminal under Wine on a private Xvfb display.  This unit owns
+# the terminal process only; the bot is a separate unit (bonzo.service) that
+# declares it as a dependency so the terminal is always up first.
+#
+# Install:
+#   sudo install -m 644 BONZO/deploy/systemd/bonzo-mt5.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now bonzo-mt5.service
+
+[Unit]
+Description=BONZO — MetaTrader 5 terminal (headless, Wine + Xvfb)
+Documentation=file:///opt/bonzo/BONZO/docs/bonzo_level1_ec2_deployment.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bonzo
+Group=bonzo
+EnvironmentFile=/etc/bonzo/deploy.env
+Environment=HOME=/home/bonzo
+Environment=WINEARCH=win64
+RuntimeDirectory=bonzo
+RuntimeDirectoryMode=0750
+LogsDirectory=bonzo
+LogsDirectoryMode=0750
+ExecStart=/opt/bonzo/BONZO/deploy/mt5-launch.sh
+Restart=always
+RestartSec=10
+TimeoutStopSec=25
+StartLimitIntervalSec=300
+StartLimitBurst=5
+# Kill the whole cgroup (Wine + its children + Xvfb) together.
+KillMode=control-group
+StandardOutput=append:/var/log/bonzo/mt5.out.log
+StandardError=append:/var/log/bonzo/mt5.err.log
+
+[Install]
+WantedBy=multi-user.target

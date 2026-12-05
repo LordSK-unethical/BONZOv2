@@ -27,6 +27,12 @@ BONZO/vendor/
 *.sqlite-wal
 *.sqlite-shm
 
+# BONZO deploy secrets and generated runtime state (never commit credentials)
+BONZO/deploy/env
+BONZO/deploy/*-mt5.ini
+BONZO/state/
+BONZO/logs/
+
 # OS
 .DS_Store
 Thumbs.db

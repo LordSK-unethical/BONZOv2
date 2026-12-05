@@ -1,0 +1,21 @@
+# BONZO Level 1 — scheduled reconciliation (spec §8).
+#
+# Install:
+#   sudo install -m 644 BONZO/deploy/systemd/bonzo-reconcile.{service,timer} /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now bonzo-reconcile.timer
+#
+# This timer only reconciles the persisted execution state; it never places an
+# order and never closes a position.
+
+[Unit]
+Description=BONZO — run terminal/log reconciliation every 5 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Persistent=true
+Unit=bonzo-reconcile.service
+
+[Install]
+WantedBy=timers.target
